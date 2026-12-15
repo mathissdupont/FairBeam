@@ -1,0 +1,49 @@
+{
+  "test_order": [
+    "m1",
+    "m07",
+    "m2"
+  ],
+  "index_base": 1,
+  "header": false,
+  "predictions": {
+    "ml_pred_m1.csv": {
+      "rows": 1500,
+      "columns": 4,
+      "sha256": "001e3dcbdb25d6b7393331498c6c4f9ff3c3599076c781e819c412adb6bf1952"
+    },
+    "ml_pred_m07.csv": {
+      "rows": 1500,
+      "columns": 4,
+      "sha256": "ec8da787c26827f171a9cba072ca53169f90ebf7c499be380d41efdf3d7cdee3"
+    },
+    "ml_pred_m2.csv": {
+      "rows": 1500,
+      "columns": 4,
+      "sha256": "6035e5d54a96dea0d1428fd2859bfc436559848d3e8a09a4717993bb0030b3f6"
+    }
+  },
+  "source_files": {
+    "train": {
+      "file": "train_PF_SUS.csv",
+      "rows": 6000,
+      "sha256": "3997a0d3e3338caf50e98d0a9fb22410959167b2e129396c9a047d4ad2accbfd"
+    },
+    "m1": {
+      "file": "test_m1.csv",
+      "rows": 1500,
+      "sha256": "bcde49b4336c0f38d835767280e91f255d4915cbddaccbd66edcd1dd5c31f673"
+    },
+    "m07": {
+      "file": "test_m07.csv",
+      "rows": 1500,
+      "sha256": "bcaef2a9348014c4c46a4afeedd5309d114d8de6813dfd2c52dec3b3738e5bc6"
+    },
+    "m2": {
+      "file": "test_m2.csv",
+      "rows": 1500,
+      "sha256": "2f644e77442e17c47383025a70604049496f06524a6c70607b0d70c3593906f7"
+    }
+  },
+  "timing_scope": "predict_proba + stable Top-4; full test batch time / slots"
+}

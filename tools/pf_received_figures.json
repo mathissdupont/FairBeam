@@ -1,0 +1,32 @@
+{
+  "source": "Three simulator screenshots supplied in the conversation",
+  "precision": "Approximate visual readings, not raw numerical exports",
+  "comparison_condition": "m=1.0, confirmed from the supplied performance_eval.m source",
+  "comparison": [
+    {"method": "Round Robin", "sum_rate": 8.1, "reported_jain": 0.57},
+    {"method": "Pure SUS", "sum_rate": 16.1, "reported_jain": 0.40},
+    {"method": "PF-SUS", "sum_rate": 11.3, "reported_jain": 0.68},
+    {"method": "ML model", "sum_rate": 8.5, "reported_jain": 0.57}
+  ],
+  "channel_tests": [
+    {"test": "m1", "m": 1.0, "pf_sus_sum_rate": 11.3, "ml_sum_rate": 8.5},
+    {"test": "m07", "m": 0.7, "pf_sus_sum_rate": 11.4, "ml_sum_rate": 8.5},
+    {"test": "m2", "m": 2.0, "pf_sus_sum_rate": 11.1, "ml_sum_rate": 8.3}
+  ],
+  "reported_timing": {"pf_sus_ms_per_slot": 0.046, "ml_ms_per_slot": 0.0018},
+  "confirmed_from_supplied_generator": {
+    "jain_basis": "Per-user mean rates over recorded slots: r_bar=mean(R_mat,2)",
+    "reference_timing": "Per-slot run_sus only; calc_zfbf_wf is outside the timer",
+    "channel_setup": "Fixed user distances and shadowing gains reused across scenarios; independent small-scale fading slots",
+    "SNR_dB": 10,
+    "SUS_alpha": 0.5,
+    "PF_window": 50,
+    "warmup_slots_per_scenario": 100,
+    "ml_jain_basis": "Per-user mean rates, confirmed in eval_ml_file",
+    "shared_rate_model": "Reference and ML selections use calc_zfbf_wf",
+    "ml_timing_in_eval": "Imported Python value 0.00186047 ms/slot, not remeasured in MATLAB"
+  },
+  "unconfirmed": [
+    "Whether both timing measurements use the same machine; execution modes differ (per-slot reference vs batch ML)"
+  ]
+}

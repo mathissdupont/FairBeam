@@ -1,0 +1,5 @@
+# Optional PDF authoring and verification tools; the ML pipeline does not require these.
+reportlab>=4,<6
+pypdf>=5,<8
+pypdfium2>=4,<6
+Pygments>=2.18,<3

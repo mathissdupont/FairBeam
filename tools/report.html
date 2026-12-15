@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FairBeam | ENG401 Final Raporu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#173449;font:16px/1.52 "Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:auto}section{padding:48px 60px;background:white;margin:22px auto}
+header,footer,.controls,.stats,.choice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{font-size:12px;color:#476372;letter-spacing:1.2px;font-weight:600}
+header{padding-bottom:14px;border-bottom:2px solid #143b51}header b{color:#00756e;font-size:17px}
+footer{padding-top:14px;border-top:1px solid #bed2d7;margin-top:30px}
+h1,h2,h3{line-height:1.16;letter-spacing:-.7px;margin:24px 0 12px}
+h1{font-size:41px;max-width:700px}h2{font-size:32px}h3{font-size:20px;color:#006e6b;letter-spacing:-.2px}
+p{margin:9px 0 14px}small,.note{font-size:14px;color:#496273}.intro{font-size:19px;color:#365464}
+.stats{margin:22px 0;background:#13364c;padding:22px 26px;color:white}
+.stats b{display:block;font-size:31px;line-height:1.2;color:#81edcf}.stats span{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #d7e2e6;padding:8px 7px;text-align:right}
+th{background:#e9f0f3;font-size:13px}td:first-child,th:first-child{text-align:left}
+tr.hl{background:#def6ed;color:#045952;font-weight:600}
+.controls{justify-content:flex-start;flex-wrap:wrap;background:#eef5f6;padding:14px;margin:18px 0}
+select,button,input{accent-color:#007871;font:inherit;padding:5px;color:inherit}button{cursor:pointer}
+.choice{margin-top:6px}.choice b{width:160px;font-size:14px}.choice span{flex:1;background:#eef3f5;text-align:center;border-radius:4px;padding:5px 0;color:#6e818d}
+.choice .on{background:#0b776e;color:white;font-weight:bold}.choice:first-child .on{background:#193e57}
+aside{background:#f0f6f7;padding:14px 18px;border-left:4px solid #00756e;margin:20px 0 12px}
+.bar{display:grid;grid-template-columns:160px 1fr 60px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar div{background:#eaf0f3}.bar i{display:block;background:#244e65;height:14px}.bar.hybrid i{background:#008276}.bar b{text-align:right}
+code{font-size:13px}a{color:#006960}#rest{display:none}
+@media(max-width:700px){section{padding:22px 12px}h1{font-size:30px}h2{font-size:25px}
+.stats{flex-wrap:wrap;padding:14px}.choice{gap:3px}.choice b{width:95px;font-size:12px}
+table{font-size:12px}td,th{padding:6px 2px}th{font-size:11px}.bar{grid-template-columns:110px 1fr 50px}}
+@page{size:A4;margin:0}
+@media print{*{print-color-adjust:exact}body{font-size:14px;line-height:1.45;background:white}
+main{max-width:none}section{margin:0;padding:14mm 15mm 18mm;height:297mm;position:relative;break-after:page}
+section:last-child{break-after:auto}
+section:last-child h3{margin:13px 0 6px}
+section:last-child td,section:last-child th{padding:4px 6px}
+section:last-child p{margin:6px 0 9px}
+section:last-child h2{margin:18px 0 8px}footer{position:absolute;bottom:12mm;left:15mm;right:15mm}
+.controls,.screen{display:none}#rest{display:block}h1{font-size:36px}h2{font-size:29px}h3{font-size:18px;margin-top:20px}
+.intro{font-size:17px}td,th{padding:6px}table{font-size:14px}.note,small{font-size:13px}.stats{margin:16px 0;padding:18px 22px}}
+</style>
+<main>
+<section>
+<h1>On kullanıcıdan hangi dördüne hizmet vermeliyiz?</h1>
+<p class="intro">Dört antenli bir baz istasyonu, her zaman aralığında on kullanıcıdan dördünü seçiyor. En yüksek toplam hızı hedeflediğimizde, bağlantısı zayıf olan kullanıcılar ne kadar hizmet alıyor?</p>
+<div class="stats"><span><b>4.500</b>test aralığı (slot)</span><span><b>210</b>olası dörtlü</span><span><b>15</b>hibrit yöntemin taradığı grup</span></div>
+<h3>Elektrik ve elektronik tarafı</h3>
+<p>MATLAB simülatörü, her kullanıcı ile her anten arasındaki bağlantıyı karmaşık sayılardan oluşan bir kanal matrisiyle (H) temsil eder. Mesafe, gölgeleme ve Nakagami sönümlemesi kanal gücünü etkiler. PF-SUS algoritması, birlikte iletime uygun kanalları ararken geçmişte düşük hız alan kullanıcılara öncelik verir. Her seçimi bir eğitim etiketi olarak kaydeder.</p>
+<h3>Bilgisayar tarafı</h3>
+<p>PyTorch ile eğitilen yapay sinir ağı (MLP) her kullanıcıya bir puan verir. Temel model en yüksek dört puanı seçer. Hibrit yöntemde ise en yüksek altı puanı alan kullanıcıları tutar ve bu altı kişinin oluşturduğu 15 dörtlüyü fiziksel hız hesabıyla karşılaştırırız.</p>
+<h3>Aynı kanalda farklı kararlar</h3>
+<p class="note">Renkli kutular seçilen kullanıcı numaralarını gösterir. Bir slotta aynı kişileri seçmek, uzun vadede eşit hız alacaklarını garanti etmez.</p>
+<div class="controls"><label>Kanal <select id="scenario"><option value="m1">m = 1,0</option><option value="m07">m = 0,7</option><option value="m2">m = 2,0</option></select></label>
+<label>Slot <input id="slot" type="range" min="1" max="1500" value="1"></label><button id="prev" aria-label="Önceki slot">−</button><button id="next" aria-label="Sonraki slot">+</button></div>
+<div id="choices"></div><p id="caption" class="note"></p>
+</section>
+<section>
+<h2>Öğrenme ve değerlendirme</h2>
+<p class="intro">Modelin referansla aynı kişileri seçmesini ve kullanıcıların elde ettiği hızları ayrı ayrı ölçtük.</p>
+<h3>Veri ve eğitim düzeni</h3>
+<p>Simülatör 10 dB sinyal-gürültü oranı, 30–150 m kullanıcı mesafeleri ve sabit gölgeleme kazançları kullanır. Her senaryonun ilk 100 slotu ısınmaya ayrılır. m = 1 koşulundaki 6.000 kaydın ilk 4.800’ü eğitim, son 1.200’ü doğrulama içindir. Üç testte de 1.500 farklı slot vardır.</p>
+<p>Girdiler H matrisinin 40 gerçek ve 40 sanal bileşeni, 10 kanal normu ve 10 geçmiş hız değeridir. StandardScaler yalnız eğitim satırlarını kullanır. 100 → 128 → 64 → 10 katmanlı ağda ReLU, %15 dropout, AdamW ve ikili çapraz entropi kullanılır. En düşük doğrulama kaybı 7. turda elde edilmiş, eğitim 27. turda durmuştur.</p>
+<h3>MLP, PF-SUS kararlarına ne kadar yaklaşıyor?</h3>
+<table><thead><tr><th>Nakagami m</th><th>Tam eşleşme</th><th>Örtüşme</th><th>Ortak kullanıcı / 4</th></tr></thead><tbody id="match"></tbody></table>
+<p class="note">Tam eşleşme için dört kişinin de aynı olması gerekir. Örtüşme, ortak kişi sayısının dörde bölünmesiyle bulunur. Eş olasılıkla seçilen bir dörtlünün beklenen örtüşmesi %40, tam eşleşme olasılığı 1/210’dur.</p>
+<h3>Seçimden hıza</h3>
+<p>Seçilen dört kanal için ZF huzmeleme ve water-filling güç dağıtımı uygulanır. Her akışın hızı log₂(1 + güç × etkin kazanç) ile hesaplanır. Toplam güç 10, gürültü varyansı 1’dir. Seçilmemiş veya güç almamış bir kullanıcının o slottaki hızı sıfırdır.</p>
+<p>Kapalı çevrim deneyinde her yöntem ilk satırdaki ortak hız geçmişiyle başlar. Ardından kendi kararlarıyla gerçekleşen hızları kullanır. Her kullanıcının yeni geçmişi eski değerin %98’i ile son hızın %2’sinin toplamıdır. Kayıtlı MLP karşılaştırması ise her adımda PF-SUS geçmişini okur.</p>
+<aside id="validation"></aside>
+</section>
+<section>
+<h2>En yüksek hız ile adalet arasındaki fark</h2>
+<p class="intro">Her slotta 210 grubun tamamını aynı güç dağıtım kuralıyla inceledik. En yüksek toplam hız ile en yüksek oransal adalet (PF) puanı iki ayrı hedeftir.</p>
+<p>PF puanı için her kullanıcının anlık hızını kendi geçmiş hızına bölüp dört oranı toplarız. Sıfıra bölmeyi önlemek için paydayı en az 0,000001 alırız. Bu puanı en yükseğe çıkarmak, bütün deney için en yüksek Jain indeksini garanti etmez.</p>
+<h3 id="condition"></h3>
+<table><thead><tr><th>Yöntem</th><th>Toplam hız</th><th>Jain</th><th>En düşük hız</th><th>Hız farkı</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="note">Hız birimi bit/s/Hz. En düşük hız, 10 kullanıcının zaman ortalaması hızları arasındaki en küçük değerdir. Yüzde fark, en yüksek ortalama toplam hıza göre kayıptır.</p>
+<h3>Kullanıcılar hizmeti ne kadar eşit paylaşıyor?</h3>
+<p>Jain indeksi, ortalama kullanıcı hızları toplamının karesini, bu hızların kareleri toplamının 10 katına böler. Değer 1’e yaklaştıkça hız dağılımı eşitlenir.</p>
+<div id="bars"></div>
+<aside id="outcome"></aside>
+</section>
+<section>
+<h2>Üç kanal koşulunda sonuçlar</h2>
+<p>Her hücrede önce ortalama toplam hız (bit/s/Hz), ardından Jain indeksi verilir. m küçüldükçe küçük ölçekli sönümleme şiddetlenir.</p>
+<table><thead><tr><th>Yöntem</th><th>m = 1,0</th><th>m = 0,7</th><th>m = 2,0</th></tr></thead><tbody id="all"></tbody></table>
+<h3>Karar süresi</h3>
+<p>Her yöntem aynı bilgisayarda, tek iş parçacığıyla ölçüldü. m = 1 için 10 ısınma çağrısından sonraki 1.500 tekil kararın süreleri aşağıdadır.</p>
+<table><thead><tr><th>Yöntem</th><th>Medyan (µs)</th><th>95. yüzdelik (µs)</th></tr></thead><tbody id="timing"></tbody></table>
+<p class="note">Ölçüm H ve hız geçmişiyle başlar. Model için normalizasyon, arama yöntemleri için aday hızlarının hesaplanması dahildir. Karar sonrası hizmet hesabı, geçmiş güncellemesi ve dosya işlemleri hariçtir. Süreler donanıma ve uygulamaya bağlıdır.</p>
+<h3>Sonuç ve sınırlar</h3>
+<p id="summary"></p>
+<p>Deney simüle edilmiş tek bir kullanıcı yerleşimini kapsar. Hibrit yöntem mevcut testler görüldükten sonra geliştirilen bir keşif deneyidir. Yeni yerleşimler, farklı sinyal-gürültü oranları ve bağımsız tekrarlar genelleme iddiası için gereklidir.</p>
+<h3>Deney kaynakları</h3>
+<p class="note">ENG401 ekip kodu • <code>dataset_generation.m</code> ve <code>performance_eval.m</code> kanal ve güç modeli, <code>src/pf_sus.py</code> eğitim, <code>src/pf_replay.py</code> karşılaştırma, <code>results/replay.json</code> sayısal sonuçlar. Adalet ölçütü için Jain, Chiu ve Hawe (1984), <a href="https://www.cse.wustl.edu/~jain/papers/fairness.htm">A Quantitative Measure of Fairness</a>.</p>
+</section>
+</main>
+<script>
+const report=__DATA__, tests=report.tests, $=id=>document.getElementById(id);
+const methods={round_robin:"Sırayla seçim",sus:"Saf SUS",pf_sus:"PF-SUS",ml_recorded:"MLP (kayıtlı)",ml_closed:"MLP (kapalı çevrim)",hybrid:"Hibrit MLP",max_pf:"En yüksek PF",max_rate:"En yüksek hız"};
+const names={m1:"1,0",m07:"0,7",m2:"2,0"},fmt=(v,n=3)=>v.toFixed(n).replace(".",",");
+const row=(cells,hl=false)=>'<tr class="'+(hl?'hl':'')+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+document.querySelectorAll('section').forEach((el,i)=>{
+el.insertAdjacentHTML('afterbegin','<header><b>FairBeam</b> ENG401 &nbsp; / &nbsp; FİNAL RAPORU</header>');
+el.insertAdjacentHTML('beforeend','<footer>MU-MIMO &nbsp; / &nbsp; KULLANICI SEÇİMİ <span>0'+(i+1)+' &nbsp; / &nbsp; 04</span></footer>')});
+function draw(){
+ const tag=$('scenario').value,t=tests[tag],slot=Number($('slot').value),r=t.methods;
+ $('choices').innerHTML=Object.entries(t.choices).map(([k,rows])=>'<div class="choice"><b>'+methods[k]+'</b>'+Array.from({length:10},(_,i)=>'<span class="'+(rows[slot-1].includes(i+1)?'on':'')+'">'+(i+1)+'</span>').join('')+'</div>').join('');
+ const hits=t.choices.ml_recorded[slot-1].filter(x=>t.choices.pf_sus[slot-1].includes(x)).length;
+ $('caption').textContent='m = '+names[tag]+'  /  Slot '+slot+'  ·  MLP, kayıtlı geçmişle referansın dört kullanıcısından '+hits+' tanesini seçti. Örtüşme %'+hits*25+'.';
+ $('condition').textContent='m = '+names[tag]+' için 1.500 slotun ortalaması';
+ $('compare').innerHTML=Object.entries(r).map(([k,v])=>row([methods[k],fmt(v.sum_rate),fmt(v.jain),fmt(v.min_user),'%'+fmt(v.rate_gap_percent,1)],k==='hybrid')).join('');
+ $('bars').innerHTML=['pf_sus','ml_closed','hybrid','max_pf','max_rate'].map(k=>'<div class="bar '+k+'"><span>'+methods[k]+'</span><div><i style="width:'+r[k].jain*100+'%"></i></div><b>'+fmt(r[k].jain)+'</b></div>').join('');
+ $('outcome').textContent='Hibrit yöntem 210 yerine 15 grubu değerlendirerek en yüksek toplam hızın %'+fmt(100-r.hybrid.rate_gap_percent,1)+'’ine ulaştı. Jain sıralamasında ilk sırada '+methods[Object.keys(r).sort((a,b)=>r[b].jain-r[a].jain)[0]]+' yöntemi var.';
+}
+$('scenario').onchange=draw;$('slot').oninput=draw;$('prev').onclick=()=>{$('slot').stepDown();draw()};$('next').onclick=()=>{$('slot').stepUp();draw()};draw();
+$('match').innerHTML=Object.entries(tests).map(([k,t])=>row([names[k],'%'+fmt(t.exact,2),'%'+fmt(t.overlap,2),fmt(t.overlap/25,2)])).join('');
+$('all').innerHTML=Object.entries(methods).map(([k,name])=>row([name,...Object.values(tests).map(t=>fmt(t.methods[k].sum_rate,2)+' / '+fmt(t.methods[k].jain))],k==='hybrid')).join('');
+$('timing').innerHTML=Object.entries(tests.m1.single_slot).map(([k,t])=>row([methods[k],fmt(t.median_us,1),fmt(t.p95_us,1)],k==='hybrid')).join('');
+$('validation').textContent='Python uygulaması testlerdeki 4.500 PF-SUS seçiminin tamamını yeniden üretti. Kaydedilen hız geçmişiyle hesaplanan 4.497 geçiş arasındaki en büyük mutlak fark '+Math.max(...Object.values(tests).map(t=>t.max_history_error)).toExponential(2)+' oldu.';
+const gains=Object.values(tests).map(t=>100*(t.methods.hybrid.sum_rate/t.methods.ml_closed.sum_rate-1));
+$('summary').textContent='Hibrit yöntemin kapalı çevrim MLP’ye göre toplam hız değişimi üç koşulda %'+fmt(Math.min(...gains),1)+' ile %'+fmt(Math.max(...gains),1)+' arasında gerçekleşti. Üç koşulda da hibrit yöntem PF-SUS’tan daha yüksek toplam hız, biraz daha düşük Jain indeksi verdi. Daha az grubu taramasına rağmen tam PF taramasından daha uzun sürdü.';
+</script></html>

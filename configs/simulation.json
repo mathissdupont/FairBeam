@@ -1,0 +1,14 @@
+{
+  "M": 4,
+  "K": 8,
+  "S": 3,
+  "snr_db": 10.0,
+  "seed": 42,
+  "hidden_sizes": [64, 32],
+  "epochs": 100,
+  "batch_size": 64,
+  "learning_rate": 0.0005,
+  "patience": 15,
+  "cpu_threads": 1,
+  "feature_set": "channel"
+}

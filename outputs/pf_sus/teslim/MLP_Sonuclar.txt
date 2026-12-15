@@ -1,0 +1,51 @@
+﻿PF-SUS MLP SONUÇLARI
+
+Hedef: EEE'nin adalet odaklı PF-SUS seçimlerini denetimli öğrenmeyle taklit etmek.
+
+DOSYA SIRASI: m1 -> m07 -> m2
+
+ml_pred_m1.csv, ml_pred_m07.csv, ml_pred_m2.csv dosyalarının her biri 1500 satır x 4 sütundur.
+Başlık yoktur. Kullanıcı numaraları 1..10 arasındadır. Her satırda dört farklı kullanıcı vardır.
+Satır sırası ilgili test CSV'siyle aynıdır. Sütunlar azalan model skoru sırasındadır.
+MATLAB tarafında readmatrix ile doğrudan okunabilir. +1 eklemeyin; indeksler zaten 1 tabanlıdır.
+
+MODEL
+Katmanlar: 100 -> 128 -> 64 -> 10
+Gizli aktivasyon: ReLU; dropout=0.15; çıktı: sigmoid, Top-4.
+Parametre sayısı: 21834
+Training: 4800 satır, validation: 1200 satır.
+Validation, train_PF_SUS.csv dosyasının son %20'sidir. Yalnız training minibatch'leri karıştırılır.
+StandardScaler yalnız training bölümüne fit edildi; validation/test yalnız transform aldı.
+En iyi checkpoint: epoch 7; çalıştırılan epoch: 27.
+Model/test ayarları test sonuçlarına göre seçilmedi. Testler eğitim ve checkpoint seçimi tamamlandıktan sonra değerlendirildi.
+
+TEST SONUÇLARI (sıra m1, m07, m2)
+m1: tam Top-4 eşleşmesi %6.0000; ortalama örtüşme %63.2500; ortalama doğru kullanıcı 2.5300/4; tahmin 0.00186047 ms/slot.
+m07: tam Top-4 eşleşmesi %7.8000; ortalama örtüşme %65.3833; ortalama doğru kullanıcı 2.6153/4; tahmin 0.00179380 ms/slot.
+m2: tam Top-4 eşleşmesi %6.0000; ortalama örtüşme %61.6833; ortalama doğru kullanıcı 2.4673/4; tahmin 0.00174747 ms/slot.
+
+SÜRE ÖLÇÜMÜ
+predict_proba + Top-4 işlemi tüm 1500 slotta ölçüldü; batch süresi 1500'e bölündü.
+StandardScaler transform, dosya I/O, eğitim, metrikler ve fiziksel hesap bu süreye dahil değildir.
+Isınma sonrası 31 tekrarın medyanı raporlandı. Bu, batch başına amorti edilmiş maliyettir; tek slot çevrimiçi gecikmesi değildir.
+Her testin kendi ms/slot değerini ilgili MATLAB değerlendirmesinde ml_time_ms değişkenine yazın.
+Farklı makinelerde ölçülmüş sürelerden doğrudan hız üstünlüğü çıkarmayın.
+Makine: mathissdupont; CPU: Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+PyTorch 2.15.0+cpu; CPU threads=1
+
+METRİKLER
+Tam eşleşme: seçilen dört kişinin tamamı PF-SUS referans grubuyla aynı mı?
+Örtüşme: her slotta ortak seçilen kişi sayısı / 4, sonra slot ortalaması.
+Bu ölçütler toplam verimi veya uzun vadeli adaleti doğrudan ölçmez.
+
+MATLAB DEĞERLENDİRMESİ
+Referans PF-SUS, optimum Exhaustive Search etiketi değildir.
+Bu paket kayıtlı geçmişle Top-4 seçimlerini içerir. Hız ve Jain hesabı için main.py replay kullanılır.
+Kapalı çevrim karşılaştırması referans geçmişinden başlar ve her yöntemin kendi hızlarıyla devam eder.
+Top-4 örtüşmesi fiziksel adalet göstergesi olarak yorumlanmamalıdır.
+simulation_results.mat bu pakette yoktur. EEE tarafında kalır.
+
+GÖRSELLER
+mlp_mimarisi.png
+egitim_loss.png
+test_top4_sonuclari.png
